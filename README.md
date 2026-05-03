@@ -34,6 +34,10 @@ See [benchmarks/README.md](benchmarks/README.md) for methodology, metrics defini
 
 For **GenLayer Points** evidence and portal copy-paste text, use **[PORTAL_SUBMISSION.md](PORTAL_SUBMISSION.md)**.
 
+## Blog (draft → publish)
+
+Long-form article draft for Medium / Dev.to / your site: **[blog/genlayer-intelligent-contracts-benchmarks-security-and-protocol-notes.md](blog/genlayer-intelligent-contracts-benchmarks-security-and-protocol-notes.md)** — publishing steps in **[blog/README.md](blog/README.md)**. After you post, add your **public URL** here and in the portal as a **Blog Post** contribution.
+
 ## Repository layout
 
 | Path | Purpose |
@@ -44,6 +48,7 @@ For **GenLayer Points** evidence and portal copy-paste text, use **[PORTAL_SUBMI
 | `specs/` | Numbered enhancement specification drafts |
 | `PORTAL_SUBMISSION.md` | Checklist + copy-paste text for GenLayer Points / portal |
 | `scripts/push-to-github.sh` | Helper to create a public GitHub repo via `gh` |
+| `blog/` | Blog draft(s) + publishing notes |
 
 ## Disclaimer
 

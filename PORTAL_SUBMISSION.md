@@ -133,6 +133,8 @@ Submit **separate** contributions so stewards can score each type clearly ([Cont
 
 If you publish a narrative write-up, add a **Blog Post** contribution with that URL and one paragraph summarizing benchmarks + security + specs.
 
+**Draft in this repo:** [blog/genlayer-intelligent-contracts-benchmarks-security-and-protocol-notes.md](blog/genlayer-intelligent-contracts-benchmarks-security-and-protocol-notes.md) — copy into Medium/Dev.to, then submit the **published** URL as evidence ([publishing steps](blog/README.md)).
+
 ---
 
 ## Step 5 — Track review
