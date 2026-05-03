@@ -8,7 +8,7 @@ python3 harness/benchmark.py --contract contracts/bench_storage.py --rpc "$GENLA
 
 **For the GenLayer Portal:** push these JSON files to your **public** GitHub branch so stewards can open:
 
-`https://github.com/<you>/<repo>/tree/main/benchmarks/results`
+`https://github.com/N8N411/genlayer-ic-research/tree/main/benchmarks/results` (after you push this repo under that name)
 
 Alternatively, paste the JSON into a **GitHub Gist** and use the gist URL as evidence.
 
