@@ -17,17 +17,22 @@ Official references: [GenLayer docs](https://docs.genlayer.com/), [GenVM overvie
 
 ```bash
 cd benchmarks
+# One-time: create a CLI account so deploy does not block on prompts
+genlayer account create --name default
+
 # Terminal A: start localnet if needed
 genlayer up
 
-# Terminal B: deploy a benchmark contract and run the harness
-export GENLAYER_RPC="http://127.0.0.1:65432"   # example; use genlayer config / docs for your setup
+# Terminal B: use the RPC from `genlayer network info` (localnet is often this URL)
+export GENLAYER_RPC="http://127.0.0.1:4000/api"
 python3 harness/benchmark.py --contract contracts/bench_storage.py --rpc "$GENLAYER_RPC" --iterations 5
 ```
 
 The harness prints JSON to stdout and writes `results/benchmark_<timestamp>.json`.
 
 See [benchmarks/README.md](benchmarks/README.md) for methodology, metrics definitions, and regression guidance.
+
+For **GenLayer Points** evidence and portal copy-paste text, use **[PORTAL_SUBMISSION.md](PORTAL_SUBMISSION.md)**.
 
 ## Repository layout
 

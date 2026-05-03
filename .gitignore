@@ -1,3 +1,4 @@
+# Ignore auto-generated benchmark JSON (use `git add -f benchmarks/results/*.json` to ship portal evidence)
 benchmarks/results/*.json
 __pycache__/
 *.pyc
