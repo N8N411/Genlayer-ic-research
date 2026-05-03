@@ -16,5 +16,5 @@ REPO_NAME="${1:-Genlayer-ic-research}"
 echo "Creating public repo ${REPO_NAME} and pushing main..."
 gh repo create "${REPO_NAME}" --public --source=. --remote=origin --push
 
-echo "Done. Set PORTAL_SUBMISSION.md placeholders with:"
+echo "Done. Remote:"
 echo "  https://github.com/$(gh api user -q .login)/${REPO_NAME}"

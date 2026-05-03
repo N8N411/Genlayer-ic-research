@@ -32,12 +32,6 @@ The harness prints JSON to stdout and writes `results/benchmark_<timestamp>.json
 
 See [benchmarks/README.md](benchmarks/README.md) for methodology, metrics definitions, and regression guidance.
 
-For **GenLayer Points** evidence and portal copy-paste text, use **[PORTAL_SUBMISSION.md](PORTAL_SUBMISSION.md)**.
-
-## Blog (draft → publish)
-
-Long-form article draft for Medium / Dev.to / your site: **[blog/genlayer-intelligent-contracts-benchmarks-security-and-protocol-notes.md](blog/genlayer-intelligent-contracts-benchmarks-security-and-protocol-notes.md)** — publishing steps in **[blog/README.md](blog/README.md)**. After you post, add your **public URL** here and in the portal as a **Blog Post** contribution.
-
 ## Repository layout
 
 | Path | Purpose |
@@ -46,9 +40,7 @@ Long-form article draft for Medium / Dev.to / your site: **[blog/genlayer-intell
 | `benchmarks/harness/benchmark.py` | Deploy (once) + timed `write` / `call` rounds |
 | `security/AUDIT_AND_THREAT_MODEL.md` | Attack surfaces, vectors, mitigations, audit checklist |
 | `specs/` | Numbered enhancement specification drafts |
-| `PORTAL_SUBMISSION.md` | Checklist + copy-paste text for GenLayer Points / portal |
 | `scripts/push-to-github.sh` | Helper to create a public GitHub repo via `gh` |
-| `blog/` | Blog draft(s) + publishing notes |
 
 ## Disclaimer
 
