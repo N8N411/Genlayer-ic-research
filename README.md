@@ -41,6 +41,7 @@ See [benchmarks/README.md](benchmarks/README.md) for methodology, metrics defini
 | `security/AUDIT_AND_THREAT_MODEL.md` | Attack surfaces, vectors, mitigations, audit checklist |
 | `specs/` | Numbered enhancement specification drafts |
 | `scripts/push-to-github.sh` | Helper to create a public GitHub repo via `gh` |
+| `audits/` | Independent security assessment notes ([audits/README.md](audits/README.md)) |
 
 ## Disclaimer
 

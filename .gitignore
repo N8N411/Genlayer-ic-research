@@ -3,3 +3,7 @@ benchmarks/results/*.json
 __pycache__/
 *.pyc
 .DS_Store
+
+# Local-only clones for security reviews (large; not part of source release)
+audits/2026-05-genvm/genvm-upstream/
+audits/2026-05-genvm/genlayer-py-upstream/
