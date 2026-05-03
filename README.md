@@ -42,6 +42,8 @@ For **GenLayer Points** evidence and portal copy-paste text, use **[PORTAL_SUBMI
 | `benchmarks/harness/benchmark.py` | Deploy (once) + timed `write` / `call` rounds |
 | `security/AUDIT_AND_THREAT_MODEL.md` | Attack surfaces, vectors, mitigations, audit checklist |
 | `specs/` | Numbered enhancement specification drafts |
+| `PORTAL_SUBMISSION.md` | Checklist + copy-paste text for GenLayer Points / portal |
+| `scripts/push-to-github.sh` | Helper to create a public GitHub repo via `gh` |
 
 ## Disclaimer
 
