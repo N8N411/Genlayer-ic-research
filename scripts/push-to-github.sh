@@ -12,7 +12,7 @@ if ! gh auth status >/dev/null 2>&1; then
   exit 1
 fi
 
-REPO_NAME="${1:-genlayer-ic-research}"
+REPO_NAME="${1:-Genlayer-ic-research}"
 echo "Creating public repo ${REPO_NAME} and pushing main..."
 gh repo create "${REPO_NAME}" --public --source=. --remote=origin --push
 

@@ -7,9 +7,9 @@ Use this file when filing **GenLayer Points** contributions ([Quickstart](https:
 | | URL |
 |--|-----|
 | **Profile** | [github.com/N8N411](https://github.com/N8N411) |
-| **Repo (after you create & push `genlayer-ic-research`)** | [https://github.com/N8N411/genlayer-ic-research](https://github.com/N8N411/genlayer-ic-research) |
+| **Repo (canonical URL)** | [https://github.com/N8N411/Genlayer-ic-research](https://github.com/N8N411/Genlayer-ic-research) |
 
-Use **`https://github.com/N8N411/genlayer-ic-research`** anywhere this doc says `REPLACE_GITHUB_REPO_URL` once the repository exists on GitHub.
+Use **`https://github.com/N8N411/Genlayer-ic-research`** anywhere this doc says `REPLACE_GITHUB_REPO_URL`.
 
 ---
 
@@ -36,13 +36,13 @@ Your machine: `gh auth login` must succeed, then:
 
 ```bash
 cd /Users/frankchinonso/genlayer-ic-research
-gh repo create genlayer-ic-research --public --source=. --remote=origin --push
+gh repo create Genlayer-ic-research --public --source=. --remote=origin --push
 ```
 
 If the repo already exists on GitHub under another name, use:
 
 ```bash
-git remote add origin https://github.com/N8N411/genlayer-ic-research.git
+git remote add origin https://github.com/N8N411/Genlayer-ic-research.git
 git push -u origin main
 ```
 
@@ -50,7 +50,7 @@ git push -u origin main
 
 | Field | Your value |
 |-------|------------|
-| `REPLACE_GITHUB_REPO_URL` | `https://github.com/N8N411/genlayer-ic-research` |
+| `REPLACE_GITHUB_REPO_URL` | `https://github.com/N8N411/Genlayer-ic-research` |
 
 ---
 
@@ -95,7 +95,7 @@ git push
 
 | Field | Your value |
 |-------|------------|
-| `REPLACE_RESULTS_TREE_URL` | `https://github.com/N8N411/genlayer-ic-research/tree/main/benchmarks/results` |
+| `REPLACE_RESULTS_TREE_URL` | `https://github.com/N8N411/Genlayer-ic-research/tree/main/benchmarks/results` |
 | or `REPLACE_GIST_URL` | Link to gist containing JSON |
 
 ---
@@ -143,7 +143,7 @@ Open **[My Submissions](https://portal.genlayer.foundation/#/my-submissions)** o
 
 ## Checklist
 
-- [ ] `gh auth login` and repo pushed under [N8N411/genlayer-ic-research](https://github.com/N8N411/genlayer-ic-research); `REPLACE_GITHUB_REPO_URL` = that URL  
+- [ ] `gh auth login` and repo pushed under [N8N411/Genlayer-ic-research](https://github.com/N8N411/Genlayer-ic-research); `REPLACE_GITHUB_REPO_URL` = that URL  
 - [ ] `default` GenLayer account created; network + RPC correct  
 - [ ] `bench_storage` (or `bench_loop`) deployed; explorer/tx saved  
 - [ ] Benchmark JSON generated and pushed or pasted to Gist  
