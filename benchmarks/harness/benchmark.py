@@ -55,6 +55,23 @@ def main() -> int:
     parser.add_argument("--iterations", type=int, default=5, help="Timed iterations after deploy")
     parser.add_argument("--method", default="", help="write method name (default: write_many for bench_storage, accumulate for bench_loop)")
     parser.add_argument("--args", nargs="*", default=None, help="Positional args for write/call")
+    parser.add_argument(
+        "--call-retries",
+        type=int,
+        default=6,
+        help="Retries for transient `genlayer call` RPC failures",
+    )
+    parser.add_argument(
+        "--call-retry-delay",
+        type=float,
+        default=3.0,
+        help="Base delay (seconds) between call retries; grows linearly",
+    )
+    parser.add_argument(
+        "--skip-call",
+        action="store_true",
+        help="Skip post-write view calls (useful when local RPC read path is unavailable)",
+    )
     args = parser.parse_args()
 
     genlayer = shutil.which("genlayer")
@@ -78,6 +95,7 @@ def main() -> int:
     call_args = list(args.args) if args.args is not None else (["1000"] if method == "write_many" else ["50000"])
 
     def deploy() -> tuple[str, float]:
+        print("Deploying contract (this can take several minutes on localnet)...", file=sys.stderr)
         t0 = time.perf_counter()
         code, out, err = run_cmd(
             [genlayer, "deploy", "--contract", str(contract_path), "--rpc", rpc],
@@ -90,7 +108,12 @@ def main() -> int:
 
     def bench_write(address: str) -> list[float]:
         times: list[float] = []
-        for _ in range(args.iterations):
+        for i in range(args.iterations):
+            print(
+                f"Timed write {i + 1}/{args.iterations} ({method} args={call_args!r}) — "
+                "localnet consensus can take many minutes; do not interrupt unless stuck...",
+                file=sys.stderr,
+            )
             t0 = time.perf_counter()
             code, out, err = run_cmd(
                 [genlayer, "write", "--rpc", rpc, address, method, "--args", *map(str, call_args)],
@@ -105,12 +128,23 @@ def main() -> int:
         times: list[float] = []
         view_method = "sum_values" if method == "write_many" else "peek"
         view_args = call_args if view_method == "sum_values" else []
-        for _ in range(args.iterations):
+        for i in range(args.iterations):
+            print(f"Timed call {i + 1}/{args.iterations} ({view_method})...", file=sys.stderr)
             t0 = time.perf_counter()
             argv = [genlayer, "call", "--rpc", rpc, address, view_method]
             if view_args:
                 argv.extend(["--args", *map(str, view_args)])
             code, out, err = run_cmd(argv)
+            attempt = 0
+            while code != 0 and attempt < args.call_retries:
+                attempt += 1
+                wait_s = args.call_retry_delay * attempt
+                print(
+                    f"Call attempt {attempt}/{args.call_retries} failed; retrying in {wait_s:.1f}s...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
+                code, out, err = run_cmd(argv)
             dt = time.perf_counter() - t0
             if code != 0:
                 raise RuntimeError(f"call failed ({code}): {err or out}")
@@ -139,7 +173,11 @@ def main() -> int:
         record["deploy_s"] = deploy_s
 
         write_times = sorted(bench_write(addr))
-        call_times = sorted(bench_call(addr))
+        call_times: list[float] = []
+        if args.skip_call:
+            print("Skipping call benchmark (--skip-call enabled).", file=sys.stderr)
+        else:
+            call_times = sorted(bench_call(addr))
 
         def summarize(name: str, vals: list[float]) -> dict:
             return {
@@ -152,11 +190,24 @@ def main() -> int:
             }
 
         record["write"] = summarize("write", write_times)
-        record["call"] = summarize("call", call_times)
+        if call_times:
+            record["call"] = summarize("call", call_times)
+        else:
+            record["call"] = None
         record["ok"] = True
     except Exception as e:
         record["ok"] = False
         record["error"] = repr(e)
+        err_l = str(e).lower()
+        if any(k in err_l for k in ("password", "keystore", "unlock", "attempts exceeded")):
+            print(
+                "\nHint: the harness runs `genlayer deploy` without an interactive TTY. "
+                "Unlock first so the CLI can sign from the OS keychain:\n"
+                "  genlayer account unlock --account default\n"
+                "(use your real account name; enter the correct password once), "
+                "then re-run this script in the same terminal session.\n",
+                file=sys.stderr,
+            )
 
     out_dir = Path(__file__).resolve().parent.parent / "results"
     out_dir.mkdir(parents=True, exist_ok=True)

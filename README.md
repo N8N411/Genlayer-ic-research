@@ -15,18 +15,36 @@ Official references: [GenLayer docs](https://docs.genlayer.com/), [GenVM overvie
 
 ## Quick start — benchmarks
 
+One-time: create a CLI account so deploy does not block on prompts. **Check your CLI:** `genlayer account create --help`. Some versions **require** `--name`; others reject unknown flags — use exactly what `--help` shows.
+
+Typical patterns:
+
+```bash
+genlayer account create --name default
+```
+
+or (if your build has no `--name`):
+
+```bash
+genlayer account create
+```
+
+Official reference: [`account create`](https://docs.genlayer.com/api-references/genlayer-cli/accounts/account/create).
+
+Start localnet in **one** terminal (`genlayer up`). In **another** terminal:
+
+The harness calls `genlayer deploy` via Python (no interactive password prompt). **Unlock your account once** in that same terminal so signing uses the macOS keychain:
+
 ```bash
 cd benchmarks
-# One-time: create a CLI account so deploy does not block on prompts
-genlayer account create --name default
-
-# Terminal A: start localnet if needed
-genlayer up
-
-# Terminal B: use the RPC from `genlayer network info` (localnet is often this URL)
+genlayer account unlock --account default
 export GENLAYER_RPC="http://127.0.0.1:4000/api"
 python3 harness/benchmark.py --contract contracts/bench_storage.py --rpc "$GENLAYER_RPC" --iterations 5
 ```
+
+If you see `Maximum password attempts exceeded`, you hit deploy without a prior unlock (or the wrong password was tried). Run `unlock` again with the correct password, then re-run the harness immediately.
+
+Confirm the RPC URL with `genlayer network info` if localnet is not on `127.0.0.1:4000`.
 
 The harness prints JSON to stdout and writes `results/benchmark_<timestamp>.json`.
 

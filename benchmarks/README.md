@@ -1,5 +1,9 @@
 # Intelligent Contract performance benchmarks
 
+## Prerequisites
+
+Run **`genlayer account unlock --account <name>`** in the same terminal session before `harness/benchmark.py`. The harness invokes `genlayer deploy` / `write` / `call` via subprocess, so the CLI cannot prompt for your keystore password; without a prior unlock you may get `Maximum password attempts exceeded`.
+
 ## Goals
 
 - Separate **consensus / finality latency** (network + validators) from **GenVM execution characteristics** (bounded work, storage patterns) where tooling allows.
