@@ -1,12 +1,12 @@
 # GenLayer Intelligent Contract — Benchmarks, Security, and Protocol Specs
 
-Reference implementation and analysis repository for benchmarking GenLayer Intelligent Contracts, documenting protocol mechanics, and stress-testing security assumptions under non-deterministic execution.
+Reference implementation and analysis repository where I developed and ran Intelligent Contract benchmarks, produced a security threat analysis with attack vectors and mitigations, and authored detailed protocol enhancement specifications.
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](#) [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![GenLayer CLI](https://img.shields.io/badge/genlayer--cli-0.33.0-informational)](https://github.com/yeagerai/genlayer)
 
 ## TL;DR
 
-This repo benchmarks real GenLayer Intelligent Contracts using the official CLI and local RPC, then records deploy/write/read performance under repeatable settings. It also maps the security surface unique to non-deterministic contract execution and shows concrete safe coding patterns. Finally, it documents core protocol concepts (Equivalence Principle, appeals, and finality) in implementation-oriented language.
+This repo contains executed Intelligent Contract benchmarks using the official CLI and local RPC, with reproducible deploy/write metrics. It includes a technical security threat analysis focused on non-deterministic execution risks and practical mitigation patterns. It also provides detailed protocol enhancement specifications and core protocol notes (Equivalence Principle, appeals, and finality) for builder and reviewer evaluation.
 
 ## Background: What is a GenLayer Intelligent Contract?
 
